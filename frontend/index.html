@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Chat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="topbar__brand">
+        <span class="logo">◈</span>
+        <h1>LLM Chat</h1>
+      </div>
+      <div class="topbar__actions">
+        <button id="theme-toggle" class="btn btn--ghost" type="button" title="切换深浅色">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-text">深色</span>
+        </button>
+        <button id="clear-btn" class="btn btn--ghost" type="button" title="清空聊天记录">
+          🗑 <span>清空</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- 侧边设置面板 -->
+      <aside class="sidebar">
+        <h2 class="sidebar__title">参数设置</h2>
+
+        <div class="field">
+          <label for="temperature">
+            Temperature
+            <span class="field__value" id="temperature-value">0.70</span>
+          </label>
+          <input type="range" id="temperature" min="0" max="1" step="0.01" value="0.7" />
+          <p class="hint">范围 0 ~ 1，值越高输出越随机</p>
+        </div>
+
+        <div class="field">
+          <label for="max-tokens">
+            Max Tokens
+            <span class="field__value" id="max-tokens-value">512</span>
+          </label>
+          <input type="range" id="max-tokens" min="16" max="4096" step="16" value="512" />
+          <p class="hint">单次回复的最大 token 数</p>
+        </div>
+
+        <div class="field">
+          <label for="system-prompt">System Prompt</label>
+          <textarea id="system-prompt" rows="4" placeholder="可选：设定 AI 的角色与行为"></textarea>
+        </div>
+
+        <div class="field field--switch">
+          <label for="thinking-mode">
+            <span>启用思考模式</span>
+          </label>
+          <input type="checkbox" id="thinking-mode" />
+          <p class="hint">思考型模型（如 Qwen3 系列）开启后会先输出推理过程，回复更慢</p>
+        </div>
+
+        <div class="status" id="status">
+          <span class="status__dot" id="status-dot"></span>
+          <span id="status-text">就绪</span>
+        </div>
+      </aside>
+
+      <!-- 聊天主区域 -->
+      <main class="chat">
+        <div class="messages" id="messages">
+          <!-- 消息由 chat.js 动态渲染 -->
+        </div>
+
+        <form class="composer" id="composer">
+          <textarea
+            id="input"
+            rows="1"
+            placeholder="输入消息，Enter 发送，Shift + Enter 换行"
+            autocomplete="off"
+          ></textarea>
+          <button id="send-btn" class="btn btn--primary" type="submit">发送</button>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="chat.js"></script>
+</body>
+</html>
