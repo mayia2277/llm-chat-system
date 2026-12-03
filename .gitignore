@@ -1,0 +1,6 @@
+node_modules/
+.env
+.env.*
+*.gguf
+*.log
+*.tmp
